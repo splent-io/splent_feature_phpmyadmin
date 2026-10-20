@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "splent_feature_phpmyadmin"
-version = "1.0.2"
+version = "1.0.3"
 readme = "README.md"
 requires-python = ">=3.13"
 license = "LGPL-3.0-or-later"
@@ -27,13 +27,18 @@ cli_version = "1.4.5"
 
 # ── Feature Contract (auto-generated) ────────────────────────────────────────
 # Do not edit manually — re-run `splent feature:contract --write` to refresh.
+# Preserved across refreshes: description, category, tags, env,
+# requires.features_manual (dependencies invisible to static analysis)
+# and provides.routes_manual (routes built from configuration at
+# registration time, which have no literal path to find in source).
 [tool.splent.contract]
 description = "phpMyAdmin database management UI for development"
+archetype = "config"
 env = "dev"
 
 [tool.splent.contract.provides]
 routes     = []
-blueprints = []
+blueprints = ["phpmyadmin_bp"]
 models     = []
 commands   = []
 hooks      = ["layout.authenticated_sidebar"]
@@ -52,7 +57,7 @@ services  = []
 templates = []
 models    = []
 hooks     = ["layout.authenticated_sidebar"]
-routes    = false
+routes    = true
 
 [tool.splent.contract.docker]
 services   = ["splent_feature_phpmyadmin"]
