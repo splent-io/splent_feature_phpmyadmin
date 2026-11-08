@@ -1,7 +1,7 @@
 services:
 
   splent_feature_phpmyadmin:
-    image: phpmyadmin:5
+    image: phpmyadmin:5.2.3@sha256:f54a37b908b26caa7032c4eb0c7f3495fdd90208a06eed9c4b2c8e691dd1662c
     restart: always
     environment:
       - PMA_HOST=${MARIADB_HOSTNAME}
